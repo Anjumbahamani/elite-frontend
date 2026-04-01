@@ -1,0 +1,63 @@
+.col{
+    &-sep{
+        > * + *{
+            border-top: 1px solid $border-light;
+        }
+        &-vr{
+            > * + *{
+                border-left: 1px solid $border-light;
+            }
+        }
+    }
+}
+
+@each $name, $value in $container-max-widths {
+    @include media-breakpoint-up($name){
+        .col{
+            &-sep{
+                &-#{$name}{
+                    > * + *{
+                        border-top: none;
+                        border-left: 1px solid $border-light;
+                    }
+                    &-vr{
+                        > * + *{
+                            border-left: none;
+                            border-top: 1px solid $border-light;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.combo-card {
+    position: relative;
+    overflow: hidden;
+  
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0); // No overlay initially
+      transition: background-color 0.3s ease;
+      z-index: 1;
+    }
+  
+    &:hover::after {
+      background-color: rgba(0, 0, 0, 0.4); // Black overlay on hover
+    }
+  
+    .card-body,
+    .card-title,
+    .card-text {
+      position: relative;
+      z-index: 2; // Keep content above the overlay
+    }
+  }
+  .scrollable-card{
+    margin-top: 4rem;
+  }

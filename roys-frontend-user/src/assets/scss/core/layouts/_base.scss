@@ -1,0 +1,22 @@
+.nk{
+    &-body{
+        outline: none;
+    }
+    &-app{
+        &-root{
+            outline: none;
+        }
+    }
+    &-main{
+        position: relative;
+    }
+    &-wrap{
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+   
+}
+@include media-breakpoint-up(sm){
+   
+}

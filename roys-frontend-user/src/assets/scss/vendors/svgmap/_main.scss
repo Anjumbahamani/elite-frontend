@@ -1,0 +1,169 @@
+@import 'variables';
+@import 'map';
+@import 'tooltip';
+
+.js-svgmap-zoom-off .svgMap-map-controls-wrapper {
+    display: none;
+}
+
+.section__title {
+    font-size: 40px;
+    line-height: 50px;
+    text-align: center;
+
+    @media #{lg, md, sm} {
+        font-size: 38px;
+        line-height: 50px;
+    }
+
+    @media #{xs} {
+        font-size: 30px;
+        line-height: 42px;
+    }
+
+    @media #{xxs} {
+        font-size: 27px;
+        line-height: 37px;
+    }
+}
+
+.text-capitalize {
+    text-transform: capitalize !important;
+    // display: inline-block;
+    font-family:Arial, Helvetica, sans-serif;
+    color: black;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight:bold;
+    word-break: break-word;
+}
+
+/* Tree Container */
+.tree-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Root Node Styling */
+.root-node {
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-icon {
+    font-size: 2rem;
+    color: white;
+}
+
+/* Branches Styling */
+.branches-row {
+    position: relative;
+}
+
+.branch-col {
+    position: relative;
+    z-index: 1;
+}
+
+.branch-node {
+    height: 100%;
+    position: relative;
+    padding-top: 30px;
+}
+
+.branch-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    border: none;
+}
+
+.branch-card:hover {
+    transform: translateY(-5px);
+}
+
+.branch-header {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.branch-line {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(to bottom, #6c757d, transparent);
+}
+
+.branch-title {
+    font-weight: 600;
+    color: #495057;
+}
+
+.count-badge {
+    font-size: 1rem;
+    padding: 0.5em 0.75em;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .avatar-circle {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .branch-card {
+        margin-bottom: 20px;
+    }
+    
+    .branch-line {
+        height: 20px;
+        top: -20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .root-node {
+        margin-bottom: 15px;
+    }
+    
+    .branch-card {
+        padding: 15px;
+    }
+    
+    .branch-title {
+        font-size: 0.9rem;
+    }
+    
+    .count-badge {
+        font-size: 0.8rem;
+    }
+}
+
+.responsive-img {
+  height: 540px;
+}
+
+@media (max-width: 576px) {
+  .responsive-img {
+    height: 250px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .custom-bg12 {
+    margin-top: 0 !important; /* Override for mobile */
+  }
+}

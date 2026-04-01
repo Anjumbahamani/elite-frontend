@@ -1,0 +1,704 @@
+.card {
+  box-shadow: $nk-card-box-shadow;
+
+  &-gutter {
+    &-md {
+      --bs-card-spacer-y: 1.625rem;
+      --bs-card-spacer-x: 1.625rem;
+    }
+
+    &-lg {
+      --bs-card-spacer-y: 2.5rem;
+      --bs-card-spacer-x: 2.5rem;
+    }
+  }
+
+  &-title {
+    .icon+* {
+      margin-left: .5rem;
+    }
+
+    &-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .card-title {
+        --bs-card-title-spacer-y: 0;
+      }
+    }
+  }
+
+  &-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card {
+    --bs-card-border-radius: .375rem;
+  }
+
+  &-auth {
+    &-mh {
+      display: flex;
+      flex-direction: column;
+      min-height: 684px;
+
+      >* {
+        flex-grow: 1;
+        height: 100%;
+      }
+    }
+  }
+}
+
+$card-row-points: lg, xl, xxl;
+
+@each $name in $card-row-points {
+  @include media-breakpoint-up(#{$name}) {
+    .card-row-#{$name} {
+      flex-direction: row;
+
+      .card-aside {
+        width: 370px;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+.combo-card-img {
+  height: 200px;
+  /* Fixed height for the image */
+  object-fit: cover;
+  /* Maintain aspect ratio */
+  width: 100%;
+  /* Ensure image fills the width of the container */
+}
+
+.combo-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+.combo-card .card-title {
+  font-size: 1.5rem;
+  /* Adjusted title size */
+}
+
+.combo-card .card-text {
+  font-size: 1.2rem;
+  /* Adjusted description font size */
+}
+
+// .combo-card .card-body {
+//   // padding: 1rem;  /* Standard padding inside card */
+// }
+
+/* Mobile View Adjustments */
+@media (max-width: 576px) {
+
+  /* Reduce size of card title and description */
+  .combo-card .card-title {
+    font-size: 0.9rem;
+    /* Slightly larger than before, but still small */
+    overflow: hidden;
+    /* Avoid text overflow */
+    text-overflow: ellipsis;
+    /* Add ellipsis for long text */
+    white-space: nowrap;
+    /* Prevent text from wrapping to the next line */
+    cursor: pointer;
+    /* Add pointer cursor to indicate interactivity */
+  }
+
+  .combo-card .card-title.full {
+    white-space: normal;
+    /* Allow wrapping when clicked */
+    text-overflow: unset;
+    /* Remove the ellipsis */
+  }
+
+  .combo-card .card-text {
+    font-size: 0.8rem;
+    /* Smaller font size for the description */
+    overflow: hidden;
+    // text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Ensure the card body content fits in mobile */
+  .combo-card .card-body {
+    padding: 10px;
+    /* Adjust padding to make more space for text */
+  }
+
+  /* Adjust the image height for small screens */
+  .combo-card-img {
+    height: 100px;
+    /* Fixed height for image on small screens */
+    object-fit: cover;
+    /* Maintain aspect ratio */
+    width: 100%;
+    /* Ensure image fills the width of the container */
+  }
+
+  /* Optional: Adjust card height to fit content */
+  .combo-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    height: auto;
+    /* Auto height for the card */
+  }
+
+
+  /* Adjust the grid for 3 cards on mobile screens */
+  .col-xs-4 {
+    width: 33.33%;
+    /* 3 cards per row */
+  }
+}
+
+
+/* Global Styles */
+.combo-card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.combo-title {
+  font-weight: bold;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.combo-image {
+  height: 800px;
+  /* Fixed height for the carousel images */
+  object-fit: contain;
+}
+
+.combo-description {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.combo-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.combo-products {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.combo-product-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.combo-product-list li {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.buy-now-btn {
+  background-color: green;
+  color: white;
+  font-size: 14px;
+  /* slightly smaller text */
+  padding: 6px 12px;
+  /* reduced padding for smaller height */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+  max-width: 200px;
+  /* smaller max width */
+  margin: 10px auto;
+  border-radius: 5px;
+  display: block;
+}
+
+/* Optional: Further reduce size on very small screens */
+@media (max-width: 576px) {
+  .buy-now-btn {
+    font-size: 13px;
+    padding: 5px 10px;
+    max-width: 160px;
+  }
+}
+
+.buy-now-btn:hover {
+  background-color: darkgreen;
+}
+
+/* Responsive Styles */
+@media (max-width: 576px) {
+  .combo-title {
+    font-size: 10px;
+  }
+
+  .combo-description {
+    font-size: 5px;
+  }
+
+  .combo-price {
+    font-size: 1.2rem;
+  }
+
+  .combo-image {
+    height: 250px;
+  }
+
+  .buy-now-btn {
+    font-size: 14px;
+    margin: 10px auto;
+    position: sticky;
+  }
+}
+
+
+@media (min-width: 577px) and (max-width: 768px) {
+
+  // .combo-card{
+  //     object-fit: cover;
+  //     height: 600px;
+  // }
+  .combo-title {
+    font-size: 10px;
+  }
+
+  .combo-description {
+    font-size: 5px;
+  }
+
+  .combo-price {
+    font-size: 1.4rem;
+  }
+
+  .combo-image {
+    height: 300px;
+  }
+
+  .buy-now-btn {
+    font-size: 15px;
+    position: sticky;
+    margin: 10px auto;
+  }
+}
+
+.responsive-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  /* Lifts slightly and scales */
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  /* Adds a soft shadow */
+}
+
+
+.responsive-card .card-text {
+  font-size: 0.875rem;
+  /* Adjusted description font size */
+}
+
+/* Default desktop view */
+.category-img {
+  height: 200px;
+  /* Fixed height for the image */
+  object-fit: cover;
+  /* Maintain aspect ratio */
+  width: 256px;
+  /* Ensure image fills the width of the container */
+}
+
+/* Mobile view (max-width: 576px) */
+/* Desktop view */
+@media (min-width: 577px) {
+  .responsive-card .card-title {
+    font-size: 1rem;
+    /* Adjusted title size */
+    overflow: hidden;
+    /* Avoid text overflow */
+    text-overflow: ellipsis;
+    /* Add ellipsis for long text */
+    white-space: nowrap;
+    /* Prevent text from wrapping to the next line */
+  }
+
+  /* Full title for desktop */
+  .responsive-card .card-title.full {
+    white-space: normal;
+    /* Allow the title to wrap */
+    text-overflow: unset;
+    /* Remove ellipsis */
+    font-size: 1rem;
+    /* Bigger font size for full title */
+  }
+}
+
+/* Mobile view */
+@media (max-width: 576px) {
+  .category-img {
+    height: 100px;
+    /* Smaller height for mobile */
+    object-fit: cover;
+    /* Maintain aspect ratio */
+    width: 100%;
+    /* Ensure image fills the width of the container */
+  }
+
+  /* Initial state for the card title (short version) */
+  .responsive-card .card-title {
+    font-size: 0.9rem;
+    /* Smaller font size for mobile */
+    overflow: hidden;
+    /* Avoid text overflow */
+    text-overflow: ellipsis;
+    /* Add ellipsis for long text */
+    white-space: nowrap;
+    /* Prevent text from wrapping to the next line */
+    cursor: pointer;
+    /* Add pointer cursor to indicate interactivity */
+  }
+
+  /* Full title for mobile */
+  .responsive-card .card-title.full {
+    white-space: normal;
+    /* Allow the title to wrap */
+    text-overflow: unset;
+    /* Remove ellipsis */
+    font-size: 0.7rem;
+    /* Bigger font size for full title */
+  }
+
+
+}
+
+
+
+
+/* Card Styling */
+.combo-card {
+  margin-bottom: 1.5rem;
+  /* Adds margin between cards */
+  border-radius: 10px;
+  /* Rounded corners for the card */
+  overflow: hidden;
+  /* Ensures content doesn't overflow */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* Adds a light shadow for depth */
+}
+
+.combo-title {
+  font-size: 1.8rem;
+  /* Adjust the title font size */
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.combo-description {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.combo-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff6347;
+  /* Price color */
+  margin-bottom: 1.5rem;
+}
+
+.buy-now-btn {
+  background-color: #28a745;
+  /* Green button */
+  color: white;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buy-now-btn:hover {
+  background-color: #218838;
+  /* Darker green when hovered */
+}
+
+/* Adjustments for images to remove any space on left/right */
+.combo-image {
+  width: 100%;
+  /* Full width to ensure the image takes up the entire container */
+  height: 100%;
+  /* Ensure the height adjusts accordingly */
+  object-fit: cover;
+  /* Make sure the image covers the container without stretching */
+  margin: 0;
+  /* Ensure no margin is added around the image */
+  padding: 0;
+  /* Ensure no padding is added around the image */
+}
+
+@media (max-width: 768px) {
+
+  /* Mobile view */
+  .combo-card {
+    // padding: 10px;
+    /* Add padding for mobile view */
+  }
+
+  .combo-title {
+    font-size: 1.5rem;
+    /* Adjust title size for mobile */
+  }
+
+  .combo-description {
+    font-size: 0.9rem;
+    /* Adjust text size for mobile */
+  }
+
+  .combo-price {
+    font-size: 1rem;
+    /* Adjust price font size for mobile */
+  }
+
+  .buy-now-btn {
+    font-size: 1rem;
+    /* Adjust button size for mobile */
+    width: 100%;
+    /* Make the button full-width on mobile */
+  }
+
+  .combo-image {
+    width: 100%;
+    /* Full width for the image on smaller screens */
+    height: 200px;
+    /* Fixed height for images on mobile */
+    object-fit: cover;
+    /* Ensure the image maintains aspect ratio */
+    padding: 0;
+    /* Remove any padding around the image */
+    margin: 0;
+    /* Remove any margin */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  /* Laptop view */
+  .combo-card {
+    padding: 20px;
+    /* Add padding for laptop */
+  }
+
+  .combo-title {
+    font-size: 1.75rem;
+    /* Adjust title size for laptop */
+  }
+
+  .combo-description {
+    font-size: 1rem;
+    /* Adjust text size for laptop */
+  }
+
+  .combo-price {
+    font-size: 1.1rem;
+    /* Adjust price font size for laptop */
+  }
+
+  .buy-now-btn {
+    font-size: 1.1rem;
+    /* Adjust button size for laptop */
+  }
+
+  .combo-image {
+    width: 100%;
+    /* Full width for the image on laptops */
+    height: 250px;
+    /* Set height for images on laptops */
+    object-fit: cover;
+    /* Ensure the image maintains aspect ratio */
+    padding: 0;
+    /* Remove any padding around the image */
+    margin: 0;
+    /* Remove any margin */
+  }
+}
+
+@media (min-width: 1025px) {
+
+  /* Desktop view */
+  .combo-card {
+    // padding: 30px;
+    /* Add padding for larger screens */
+  }
+
+  .combo-title {
+    font-size: 2rem;
+    /* Larger title on desktop */
+  }
+
+  .combo-description {
+    font-size: 1.2rem;
+    /* Adjust text size for desktop */
+  }
+
+  .combo-price {
+    font-size: 1.3rem;
+    /* Larger price font size for desktop */
+  }
+
+  .buy-now-btn {
+    font-size: 1.3rem;
+    /* Larger button size on desktop */
+  }
+
+  .combo-image {
+    width: 100%;
+    /* Full width for the image on all screens */
+    height: 300px;
+    /* Height for the image */
+    object-fit: cover;
+    /* Ensures the image covers the container area */
+    padding: 0;
+    /* Removes any padding */
+    margin: 0;
+    /* Removes any margin */
+  }
+
+  .combo-card1 {
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .combo-card-body1 {
+    flex-grow: 1;
+  }
+
+
+
+  // .p-3 {
+  //   height: 100%;
+  //   display: flex;
+  //   flex-direction: column;
+  //   margin-top: 3.75rem;
+  // }
+
+  .combo-card-body2 {
+    flex-grow: 1;
+  }
+
+}
+
+.combo-image1 {
+  width: 100%;
+  /* Full width for the image on all screens */
+  height: 300px;
+  /* Consistent height */
+  object-fit: cover;
+  /* Ensures the image covers the container area */
+  padding: 0;
+  /* Removes any padding */
+  margin: 0;
+  /* Removes any margin */
+}
+
+.buy-now-btn {
+  border-radius: 100px;
+  border-width: 1px;
+  display: inline-block;
+  vertical-align: middle;
+
+}
+
+
+.search-container {
+  width: 100%;
+  max-width: 350px;
+  /* Reduced width */
+  min-width: 200px;
+  /* Prevents it from becoming too small */
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  border: 2px solid;
+  /* Blue border */
+  border-radius: 25px;
+  /* Rounded edges */
+  overflow: hidden;
+  background: white;
+  padding: 3px 8px;
+  /* Slightly reduced padding */
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  padding: 8px 12px;
+  font-size: 14px;
+  /* Reduced font size for compactness */
+  outline: none;
+}
+
+.search-btn {
+  background: transparent;
+  border: none;
+  padding: 5px 10px;
+  /* Smaller padding */
+  cursor: pointer;
+}
+
+/* Remove hover effect */
+.search-btn:hover {
+  background: transparent !important;
+  opacity: 1 !important;
+  border: none !important;
+}
+
+.search-btn svg {
+  color: #2874F1;
+  /* Blue search icon */
+  font-size: 16px;
+  /* Adjusted icon size */
+}
+/* Allow scrolling on all devices by default */
+html, body {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Apply overflow hidden only on screens wider than 768px (desktop/tablet) */
+@media (min-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+}
+
+.scrollable-card {
+  max-height: 515px;
+  overflow-y: auto;
+}
+
+/* Apply margin-top only in mobile view (less than 768px) */
+@media (max-width: 767px) {
+  .scrollable-card {
+    margin-top: 20px; /* or whatever value you want */
+  }
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden; /* optional, prevents horizontal scroll */
+}

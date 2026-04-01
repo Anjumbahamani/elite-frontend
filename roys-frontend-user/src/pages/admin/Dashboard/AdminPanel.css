@@ -1,0 +1,46 @@
+/* AdminPanel.css */
+
+/* Navbar Brand Styling */
+.navbar-brand {
+    font-size: 1.5rem;
+    color: #f8f9fa !important;
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar-brand:hover {
+    color: #ffc107 !important;
+}
+
+/* Nav Item Styling */
+.nav-item-custom {
+    font-size: 1.1rem;
+    color: #f8f9fa !important;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.nav-item-custom:hover {
+    color: #ffc107 !important;
+    transform: scale(1.1);
+}
+
+/* Add Underline Animation on Hover */
+.nav-item-custom::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ffc107;
+    transition: width 0.3s;
+    margin-top: 5px;
+}
+
+.nav-item-custom:hover::after {
+    width: 100%;
+}
+
+/* Navbar Shadow */
+.navbar {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,270 @@
+canvas {
+  width: 100%;
+  max-width: 100%;
+}
+
+a {
+  transition: color .2s, background-color .2s, border .2s, box-shadow .2s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+
+}
+
+
+.fw-medium {
+  font-weight: 500 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+p {
+  &:where(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .is-theme &,
+  .is-dark & {
+    color: $white;
+  }
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// img {
+//   max-width: 100%;
+// }
+
+
+.table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table-wrapper table {
+  min-width: 400px;
+}
+
+.status-filter-select {
+  font-size: 0.9rem;
+}
+
+
+.filter-container {
+  white-space: nowrap;
+  display: flex;
+}
+
+.fixed-btn {
+  width: 200px;
+  /* Lock width */
+  height: 45px;
+  /* Lock height */
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.fixed-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.fixed-btn {
+  transition: none !important;
+}
+
+
+.btn-custom {
+  margin: 10px;
+  padding: 10px 25px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+  border-color: #007bff;
+  color: #007bff;
+  /* Default text color */
+}
+
+.btn-custom:hover {
+  background-color: #007bff !important;
+  color: white !important;
+  box-shadow: 0px 5px 15px rgba(0, 123, 255, 0.5);
+}
+
+.btn-hovered {
+  background-color: #007bff;
+  color: white;
+  box-shadow: 0px 5px 15px rgba(0, 123, 255, 0.5);
+}
+
+
+
+@media (max-width: 576px) {
+  .combo-col {
+    flex: 0 0 33.3333% !important;
+    max-width: 33.3333% !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-bottom: 12px;
+  }
+
+  .combo-card {
+    display: flex;
+    flex-direction: column;
+    height: 140px;
+    font-size: 0.7rem;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .combo-img {
+    width: 100%;
+    height: 70px !important;
+    object-fit: cover;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+
+  .combo-card .card-body {
+    padding: 6px !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .combo-card .card-title {
+    font-size: 0.65rem !important;
+    margin-bottom: 0.25rem;
+    line-height: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .combo-card .card-text {
+    font-size: 0.6rem !important;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+
+
+
+@media (min-width: 768px) {
+  .category-fixed {
+    position: sticky;
+    top: 1rem;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .category-fixed {
+    position: relative;
+    top: auto;
+    z-index: 0;
+  }
+}
+
+
+.combo-list {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 991.98px) {
+  .mb-mobile-40 {
+    margin-bottom: 40px !important;
+  }
+}
+
+/* Login.css */
+
+@media (max-width: 991.98px) {
+  .login-mobile-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    /* bottom margin as per your request */
+  }
+}
+
+.logo-wrapper {
+  background-color: rgb(7, 18, 81);
+}
+@media (max-width: 576px) {
+  .quick-nav > div {
+    position: relative;
+    display: flex;
+    justify-content: center; /* Center the dropdown under the icon */
+  }
+
+  .dropdown-menu-lg {
+    width: 50vw !important;         /* 50% of screen */
+    position: absolute !important;
+    top: calc(100% + 25px) !important; /* Increased gap to 16px for more distance */
+    left: 50% !important;
+    transform: translateX(-50%);
+    margin: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    z-index: 1050;
+    background-color: #fff;
+  }
+
+  .dropdown-content .search-inline {
+    width: 100% !important;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .form-control-wrap.flex-grow-1 {
+    width: 100%;
+  }
+
+  .form-control-plaintext {
+    width: 100% !important;
+  }
+}
+img {
+  max-width: 100%;
+}

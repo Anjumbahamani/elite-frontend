@@ -1,0 +1,50 @@
+/* Ensures proper spacing between the icon and text */
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Spacing between the icon and the text */
+  justify-content: center; /* Centers content horizontally */
+}
+
+.icon {
+  font-size: 20px; /* Size of the icon */
+}
+
+.text {
+  font-size: 16px; /* Font size for the text */
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .icon {
+    font-size: 18px; /* Reduce icon size on smaller screens */
+  }
+
+  .text {
+    font-size: 14px; /* Adjust text size for smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .icon {
+    font-size: 16px; /* Further reduce icon size on very small screens */
+  }
+
+  .text {
+    font-size: 12px; /* Adjust text size for very small screens */
+  }
+}
+/* Default height for MDBCardBody (mobile/tablet view) */
+.custom-cardbody-height {
+    height: auto;
+    padding: 20px; /* You can also adjust padding if needed */
+  }
+  
+  /* Increase height for larger screens (desktops) */
+  @media (min-width: 992px) {
+    .custom-cardbody-height {
+      height: 475px; /* Adjust this value as needed for desktop */
+      padding: 30px; /* Optional: you can adjust the padding for desktop view */
+    }
+  }
+  

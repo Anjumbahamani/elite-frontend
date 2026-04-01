@@ -1,0 +1,24 @@
+@import "utilites/reboot";
+@import "utilites/spacing";
+@import "utilites/bg";
+@import "utilites/sizing";
+
+
+.carousel-img {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  @media (max-width: 768px) {
+    .carousel-img {
+      height: 200px; /* Adjust for mobile */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .carousel-img {
+      height: 150px; /* For smaller phones */
+    }
+  }
+  
